@@ -1,13 +1,26 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/todo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web todolist project</title>
-  </head>
-  <body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/todo.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="src/style.css">
+  <title>Web todolist project</title>
+</head>
+
+<body>
+  <div class="title">
     <h1>Web todolist app</h1>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  </div>
+     <b><p id="error-message" class="error"></p></b>
+
+<div>
+  <input type="text" id="todo-input" placeholder="New task" />
+  <button id="add-todo-button" type="button">Add</button>
+  <ul id="todo-elements"></ul>
+</div>
+  <script type="module" src="/src/main.ts"></script>
+
+</body>
 </html>
