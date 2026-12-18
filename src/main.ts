@@ -7,6 +7,8 @@ const errorMessage = document.getElementById(
   'error-message',
 ) as HTMLParagraphElement
 
+const todos: string[] = JSON.parse(localStorage.getItem('do-list') || '[]')
+
 function showError(message: string): void {
   errorMessage.textContent = message
   errorMessage.hidden = false
@@ -17,7 +19,7 @@ function clearError(): void {
   errorMessage.hidden = true
 }
 
-function addTodo(): void {
+function addAndRemoveTodo(): void {
   const text = input.value.trim()
 
   if (text === '') {
@@ -28,18 +30,30 @@ function addTodo(): void {
   clearError()
 
   const li = document.createElement('li')
+
   li.className = 'do-list'
   li.textContent = text
+
   todoList.appendChild(li)
 
   input.value = ''
   input.focus()
+  todos.push(text)
+  localStorage.setItem('do-list', JSON.stringify(todos))
 }
 
-addButton.addEventListener('click', addTodo)
+addButton.addEventListener('click', addAndRemoveTodo)
 
 input.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
-    addTodo()
+    addAndRemoveTodo()
   }
+})
+
+todos.forEach((text) => {
+  const li = document.createElement('li')
+  li.className = 'do-list'
+  li.textContent = text
+
+  todoList.appendChild(li)
 })
