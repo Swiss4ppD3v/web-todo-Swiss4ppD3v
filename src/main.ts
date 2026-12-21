@@ -1,11 +1,15 @@
-const input = document.getElementById('todo-input') as HTMLInputElement
-const addButton = document.getElementById(
-  'add-todo-button',
-) as HTMLButtonElement
-const todoList = document.getElementById('todo-elements') as HTMLUListElement
-const errorMessage = document.getElementById(
-  'error-message',
-) as HTMLParagraphElement
+function checkNull<Type extends HTMLElement>(selector: string) {
+  const element = document.querySelector<Type>(selector) // selector = id
+  if (!element) {
+    throw new Error('Type of element is Null')
+  }
+  return element
+}
+
+const input = checkNull<HTMLInputElement>('#todo-input')
+const addButton = checkNull<HTMLButtonElement>('#add-todo-button')
+const todoList = checkNull<HTMLUListElement>('#todo-elements')
+const errorMessage = checkNull<HTMLParagraphElement>('#error-message')
 
 const todos: string[] = JSON.parse(localStorage.getItem('todo') || '[]')
 
