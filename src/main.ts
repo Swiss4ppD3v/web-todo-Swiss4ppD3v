@@ -19,7 +19,7 @@ function clearError(): void {
   errorMessage.hidden = true
 }
 
-function addAndRemoveTodo(): void {
+function addTodo(): void {
   const text = input.value.trim()
 
   if (text === '') {
@@ -42,11 +42,11 @@ function addAndRemoveTodo(): void {
   localStorage.setItem('do-list', JSON.stringify(todos))
 }
 
-addButton.addEventListener('click', addAndRemoveTodo)
+addButton.addEventListener('click', addTodo)
 
 input.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') {
-    addAndRemoveTodo()
+    addTodo()
   }
 })
 
