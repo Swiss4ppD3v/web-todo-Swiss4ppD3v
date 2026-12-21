@@ -7,7 +7,7 @@ const errorMessage = document.getElementById(
   'error-message',
 ) as HTMLParagraphElement
 
-const todos: string[] = JSON.parse(localStorage.getItem('do-list') || '[]')
+const todos: string[] = JSON.parse(localStorage.getItem('todo') || '[]')
 
 function showError(message: string): void {
   errorMessage.textContent = message
@@ -39,7 +39,7 @@ function addTodo(): void {
   input.value = ''
   input.focus()
   todos.push(text)
-  localStorage.setItem('do-list', JSON.stringify(todos))
+  localStorage.setItem('todo', JSON.stringify(todos))
 }
 
 addButton.addEventListener('click', addTodo)
